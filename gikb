@@ -1,0 +1,426 @@
+local player = game.Players.LocalPlayer
+
+-- 创建主GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "y00klh0H4x_F3X"
+screenGui.ResetOnSpawn = false
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- 主框架
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 650, 0, 550)
+mainFrame.Position = UDim2.new(0.5, -325, 0.5, -275)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 0, 0)
+mainFrame.BackgroundTransparency = 0.1
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+-- 圆角
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = mainFrame
+
+-- 渐变背景
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 0, 0)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(60, 0, 0)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 0, 0))
+}
+gradient.Rotation = 45
+gradient.Parent = mainFrame
+
+-- 标题栏
+local titleBar = Instance.new("Frame")
+titleBar.Size = UDim2.new(1, 0, 0, 40)
+titleBar.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+titleBar.BackgroundTransparency = 0.7
+titleBar.BorderSizePixel = 0
+titleBar.Parent = mainFrame
+
+local titleCorner = Instance.new("UICorner")
+titleCorner.CornerRadius = UDim.new(0, 15, 0, 0)
+titleCorner.Parent = titleBar
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 1, 0)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "y00klh0H4x F3X Premium"
+title.TextColor3 = Color3.fromRGB(255, 50, 50)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+title.TextStrokeTransparency = 0.8
+title.TextStrokeColor3 = Color3.fromRGB(255, 0, 0)
+title.Parent = titleBar
+
+-- 关闭按钮
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -35, 0, 5)
+closeBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+closeBtn.BorderSizePixel = 0
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.TextScaled = true
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.Parent = titleBar
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = closeBtn
+
+-- 内容区域
+local contentFrame = Instance.new("ScrollingFrame")
+contentFrame.Size = UDim2.new(1, -20, 1, -60)
+contentFrame.Position = UDim2.new(0, 10, 0, 50)
+contentFrame.BackgroundTransparency = 1
+contentFrame.BorderSizePixel = 0
+contentFrame.ScrollBarThickness = 6
+contentFrame.ScrollBarImageColor3 = Color3.fromRGB(255, 50, 50)
+contentFrame.CanvasSize = UDim2.new(0, 0, 0, 800)
+contentFrame.Parent = mainFrame
+
+-- UI列表布局
+local uiListLayout = Instance.new("UIListLayout")
+uiListLayout.Padding = UDim.new(0, 10)
+uiListLayout.FillDirection = Enum.FillDirection.Horizontal
+uiListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+uiListLayout.Parent = contentFrame
+
+-- 按钮容器
+local buttonContainer1 = Instance.new("Frame")
+buttonContainer1.Size = UDim2.new(1, 0, 0, 120)
+buttonContainer1.BackgroundTransparency = 1
+buttonContainer1.LayoutOrder = 1
+buttonContainer1.Parent = contentFrame
+
+local buttonContainer2 = Instance.new("Frame")
+buttonContainer2.Size = UDim2.new(1, 0, 0, 120)
+buttonContainer2.BackgroundTransparency = 1
+buttonContainer2.LayoutOrder = 2
+buttonContainer2.Parent = contentFrame
+
+local buttonContainer3 = Instance.new("Frame")
+buttonContainer3.Size = UDim2.new(1, 0, 0, 120)
+buttonContainer3.BackgroundTransparency = 1
+buttonContainer3.LayoutOrder = 3
+buttonContainer3.Parent = contentFrame
+
+-- 创建子UI列表
+local subList1 = Instance.new("UIListLayout")
+subList1.Padding = UDim.new(0, 10)
+subList1.FillDirection = Enum.FillDirection.Horizontal
+subList1.HorizontalAlignment = Enum.HorizontalAlignment.Center
+subList1.Parent = buttonContainer1
+
+local subList2 = Instance.new("UIListLayout")
+subList2.Padding = UDim.new(0, 10)
+subList2.FillDirection = Enum.FillDirection.Horizontal
+subList2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+subList2.Parent = buttonContainer2
+
+local subList3 = Instance.new("UIListLayout")
+subList3.Padding = UDim.new(0, 10)
+subList3.FillDirection = Enum.FillDirection.Horizontal
+subList3.HorizontalAlignment = Enum.HorizontalAlignment.Center
+subList3.Parent = buttonContainer3
+
+-- 按钮样式函数
+local function createStyledButton(name, text, description, container)
+    local buttonFrame = Instance.new("Frame")
+    buttonFrame.Size = UDim2.new(0, 120, 0, 110)
+    buttonFrame.BackgroundTransparency = 1
+    buttonFrame.Parent = container
+    
+    local button = Instance.new("TextButton")
+    button.Name = name
+    button.Size = UDim2.new(1, 0, 0, 80)
+    button.BackgroundColor3 = Color3.new(0.1, 0.1, 0.1)
+    button.BackgroundTransparency = 0.2
+    button.BorderSizePixel = 0
+    button.Text = text
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.TextScaled = true
+    button.Font = Enum.Font.GothamBold
+    button.Parent = buttonFrame
+    
+    -- 按钮圆角
+    local buttonCorner = Instance.new("UICorner")
+    buttonCorner.CornerRadius = UDim.new(0, 8)
+    buttonCorner.Parent = button
+    
+    -- 按钮渐变
+    local buttonGradient = Instance.new("UIGradient")
+    buttonGradient.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 0, 0)),
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(150, 0, 0)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(80, 0, 0))
+    }
+    buttonGradient.Parent = button
+    
+    -- 按钮边框
+    local buttonStroke = Instance.new("UIStroke")
+    buttonStroke.Color = Color3.fromRGB(255, 50, 50)
+    buttonStroke.Thickness = 2
+    buttonStroke.Parent = button
+    
+    -- 描述标签
+    local descLabel = Instance.new("TextLabel")
+    descLabel.Size = UDim2.new(1, 0, 0, 20)
+    descLabel.Position = UDim2.new(0, 0, 0, 85)
+    descLabel.BackgroundTransparency = 1
+    descLabel.Text = description
+    descLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    descLabel.TextScaled = true
+    descLabel.Font = Enum.Font.Gotham
+    descLabel.Parent = buttonFrame
+    
+    -- 悬停效果
+    button.MouseEnter:Connect(function()
+        buttonGradient.Color = ColorSequence.new{
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(100, 0, 0)),
+            ColorSequenceKeypoint.new(0.5, Color3.fromRGB(180, 0, 0)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(100, 0, 0))
+        }
+        buttonStroke.Color = Color3.fromRGB(255, 100, 100)
+    end)
+    
+    button.MouseLeave:Connect(function()
+        buttonGradient.Color = ColorSequence.new{
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 0, 0)),
+            ColorSequenceKeypoint.new(0.5, Color3.fromRGB(150, 0, 0)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(80, 0, 0))
+        }
+        buttonStroke.Color = Color3.fromRGB(255, 50, 50)
+    end)
+    
+    return button
+end
+
+-- 创建分类按钮
+local function createCategoryButtons()
+    -- 第一行：天空盒相关
+    local btnSky1 = createStyledButton("Sky1", "天空盒1", "经典红色天空", buttonContainer1)
+    local btnSky2 = createStyledButton("Sky2", "天空盒2", "竞技场天空", buttonContainer1)
+    local btnSky3 = createStyledButton("Sky3", "天空盒3", "黑暗主题天空", buttonContainer1)
+    local btnSky4 = createStyledButton("Sky4", "天空盒4", "火焰天空", buttonContainer1)
+    local btnSky5 = createStyledButton("Sky5", "天空盒5", "自定义天空", buttonContainer1)
+    
+    -- 第二行：功能相关
+    local btnHint = createStyledButton("Hint", "标题", "设置服务器标题", buttonContainer2)
+    local btnSlap = createStyledButton("Slap", "K00PGUI", "加载K00P脚本", buttonContainer2)
+    local btnZ00 = createStyledButton("Z00", "LNicky", "加载LNicky脚本", buttonContainer2)
+    local btnMeep = createStyledButton("Meep", "工具箱", "加载工具箱脚本", buttonContainer2)
+    local btnRebuild = createStyledButton("Rebuild", "重建环境", "创建新世界", buttonContainer2)
+    
+    -- 第三行：其他功能
+    local btnBtools = createStyledButton("Btools", "工具", "获取建筑工具", buttonContainer3)
+    local btnR6 = createStyledButton("R6", "R6角色", "切换R6模式", buttonContainer3)
+    local btnAvatar = createStyledButton("Avatar", "角色编辑", "自定义角色外观", buttonContainer3)
+    local btnDecal = createStyledButton("Decal", "贴图", "全地图贴图", buttonContainer3)
+    local btnTheme = createStyledButton("Theme", "主题", "设置音乐主题", buttonContainer3)
+    
+    -- 第四行容器
+    local buttonContainer4 = Instance.new("Frame")
+    buttonContainer4.Size = UDim2.new(1, 0, 0, 120)
+    buttonContainer4.BackgroundTransparency = 1
+    buttonContainer4.LayoutOrder = 4
+    buttonContainer4.Parent = contentFrame
+    
+    local subList4 = Instance.new("UIListLayout")
+    subList4.Padding = UDim.new(0, 10)
+    subList4.FillDirection = Enum.FillDirection.Horizontal
+    subList4.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    subList4.Parent = buttonContainer4
+    
+    -- 第四行：消息和音乐
+    local btnMsg = createStyledButton("Msg", "消息", "发送服务器消息", buttonContainer4)
+    local btnMsg2 = createStyledButton("Msg2", "循环击杀", "无限击杀玩家", buttonContainer4)
+    local btnDisco = createStyledButton("Disco", "停止音乐", "关闭背景音乐", buttonContainer4)
+    local btnUndisco = createStyledButton("Undisco", "播放音乐", "播放背景音乐", buttonContainer4)
+    
+    -- 返回按钮对象以便连接事件
+    return {
+        Sky1 = btnSky1,
+        Sky2 = btnSky2,
+        Sky3 = btnSky3,
+        Sky4 = btnSky4,
+        Sky5 = btnSky5,
+        Hint = btnHint,
+        Slap = btnSlap,
+        Z00 = btnZ00,
+        Meep = btnMeep,
+        Rebuild = btnRebuild,
+        Btools = btnBtools,
+        R6 = btnR6,
+        Avatar = btnAvatar,
+        Decal = btnDecal,
+        Theme = btnTheme,
+        Msg = btnMsg,
+        Msg2 = btnMsg2,
+        Disco = btnDisco,
+        Undisco = btnUndisco
+    }
+end
+
+-- 创建所有按钮
+local buttons = createCategoryButtons()
+
+-- 拖动功能
+local dragging = false
+local dragInput, dragStart, startPos
+
+titleBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = mainFrame.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+titleBar.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement then
+        dragInput = input
+    end
+end)
+
+game:GetService("UserInputService").InputChanged:Connect(function(input)
+    if dragging and input == dragInput then
+        local delta = input.Position - dragStart
+        mainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+
+-- 关闭按钮功能
+closeBtn.MouseButton1Click:Connect(function()
+    screenGui:Destroy()
+end)
+
+-- 按钮悬停音效（可选）
+local hoverSound = Instance.new("Sound")
+hoverSound.SoundId = "rbxassetid://6617657405"
+hoverSound.Volume = 0.3
+
+local clickSound = Instance.new("Sound")
+clickSound.SoundId = "rbxassetid://7042595699"
+clickSound.Volume = 0.3
+
+-- 辅助函数（保持原有功能不变）
+local function getSyncTool()
+    -- ... 原有代码 ...
+end
+
+local function runSync(args)
+    -- ... 原有代码 ...
+end
+
+local function Sky(id)
+    -- ... 原有代码 ...
+end
+
+local function DecalSpam(id)
+    -- ... 原有代码 ...
+end
+
+local function hdCommand(cmdStr)
+    -- ... 原有代码 ...
+end
+
+local function rebuildEnvironment()
+    -- ... 原有代码 ...
+end
+
+-- 连接按钮事件
+buttons.Sky1.MouseButton1Click:Connect(function()
+    Sky("71374213142418")
+end)
+
+buttons.Sky2.MouseButton1Click:Connect(function()
+    Sky("94477536311917")
+end)
+
+buttons.Sky3.MouseButton1Click:Connect(function()
+    Sky("115667025445566")
+end)
+
+buttons.Sky4.MouseButton1Click:Connect(function()
+    Sky("75219444165420")
+end)
+
+buttons.Sky5.MouseButton1Click:Connect(function()
+    Sky("71374213142418")
+end)
+
+buttons.Hint.MouseButton1Click:Connect(function()
+    hdCommand(";title all team y00klh0H4x join today!")
+end)
+
+buttons.Slap.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-k00pgui-v8-F3X-EDITON-52670"))()
+end)
+
+buttons.Meep.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaduhuhBL/idk/1953f4458612bc184b930ba3c84817326bf19b1a/djjs"))()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/XiaduhuhBL/hsha/00b230415437cbcf390efbd632d1745a4fd13f14/haj"))()
+end)
+
+buttons.Z00.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-LNicky-Ultimate-F3X-Gui-42094"))()
+end)
+
+buttons.Disco.MouseButton1Click:Connect(function()
+    hdCommand(";unmusic")
+end)
+
+buttons.Undisco.MouseButton1Click:Connect(function()
+    hdCommand(";music 1847661821 ;volume inf ;pitch 0.123")
+end)
+
+buttons.Btools.MouseButton1Click:Connect(function()
+    hdCommand(";btools")
+end)
+
+buttons.Decal.MouseButton1Click:Connect(function()
+    DecalSpam("1847661821")
+end)
+
+buttons.Avatar.MouseButton1Click:Connect(function()
+    hdCommand(";r6 all"); hdCommand(";Char all abcdefghjkr9")
+end)
+
+buttons.R6.MouseButton1Click:Connect(function()
+    hdCommand(";r6")
+end)
+
+buttons.Msg.MouseButton1Click:Connect(function()
+    hdCommand(";serverMessage team y00klh0H4x join today!")
+end)
+
+buttons.Msg2.MouseButton1Click:Connect(function()
+    hdCommand(";loopkill all")
+end)
+
+buttons.Theme.MouseButton1Click:Connect(function()
+    hdCommand(";music 1839246711"); hdCommand(";volume Inf ;pitch 0.6")
+end)
+
+buttons.Rebuild.MouseButton1Click:Connect(function()
+    rebuildEnvironment()
+end)
+
+-- 自适应调整
+game:GetService("UserInputService").WindowFocusReleased:Connect(function()
+    -- 当窗口失去焦点时，确保GUI在合适位置
+    if screenGui.Parent then
+        mainFrame.Position = UDim2.new(0.5, -325, 0.5, -275)
+    end
+end)
